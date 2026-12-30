@@ -35,6 +35,9 @@ final public class GlobalPreferences extends SharedPreferencesBase {
     private static final String IS_24_HOUR_LOCALE_ENABLED = "is_24_hour_locale_enabled";
     private static final List<Runnable> sCallbacks = new CopyOnWriteArrayList<>(); // fix ConcurrentModificationException
 
+    /** ORVITUBE(profiles): goes in front of the settings each profile has its own of; empty for the main one. */
+    public static volatile String sProfile = "";
+
     private GlobalPreferences(Context context) {
         super(context, SHARED_PREFERENCES_NAME);
     }
@@ -121,27 +124,27 @@ final public class GlobalPreferences extends SharedPreferencesBase {
     //}
 
     public String getMediaServiceData() {
-        return getData(MEDIA_SERVICE_DATA);
+        return getData(sProfile + MEDIA_SERVICE_DATA);
     }
 
     public void setMediaServiceData(String data) {
-        setData(MEDIA_SERVICE_DATA, data);
+        setData(sProfile + MEDIA_SERVICE_DATA, data);
     }
 
     public String getPreferredLanguage() {
-        return getString(PREFERRED_LANGUAGE_DATA, null);
+        return getString(sProfile + PREFERRED_LANGUAGE_DATA, null);
     }
 
     public void setPreferredLanguage(String langData) {
-        putString(PREFERRED_LANGUAGE_DATA, langData);
+        putString(sProfile + PREFERRED_LANGUAGE_DATA, langData);
     }
 
     public String getPreferredCountry() {
-        return getString(PREFERRED_COUNTRY_DATA, null);
+        return getString(sProfile + PREFERRED_COUNTRY_DATA, null);
     }
 
     public void setPreferredCountry(String countryData) {
-        putString(PREFERRED_COUNTRY_DATA, countryData);
+        putString(sProfile + PREFERRED_COUNTRY_DATA, countryData);
     }
 
     public boolean isChannelsServiceEnabled() {
@@ -169,11 +172,11 @@ final public class GlobalPreferences extends SharedPreferencesBase {
     }
 
     public boolean is24HourLocaleEnabled() {
-        return getBoolean(IS_24_HOUR_LOCALE_ENABLED, DateHelper.is24HourLocale());
+        return getBoolean(sProfile + IS_24_HOUR_LOCALE_ENABLED, DateHelper.is24HourLocale());
     }
 
     public void set24HourLocaleEnabled(boolean enable) {
-        putBoolean(IS_24_HOUR_LOCALE_ENABLED, enable);
+        putBoolean(sProfile + IS_24_HOUR_LOCALE_ENABLED, enable);
     }
     
     @Override

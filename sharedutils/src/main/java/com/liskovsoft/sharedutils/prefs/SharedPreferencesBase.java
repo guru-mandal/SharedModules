@@ -176,7 +176,12 @@ public class SharedPreferencesBase {
             return null;
         }
 
-        return new File(FileHelpers.getFilesDir(getContext()), prefsDir + "/" + key);
+        return new File(FileHelpers.getFilesDir(getContext()), prefsDir + "/" + getStorageKey(key));
+    }
+
+    /** ORVITUBE(profiles): the name of the file that holds {@code key}. */
+    protected String getStorageKey(String key) {
+        return key;
     }
 
     /**
